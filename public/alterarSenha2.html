@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoupeMais - Nova Senha</title>
+    <link rel="stylesheet" href="css/alterarSenha.css">
+    <link rel="shortcut icon" href="img/Porquinho_PM.png" type="image/x-icon">
+</head>
+
+<body>
+    <div class="left">
+        <h1>Bem Vindo</h1>
+
+        <img src="img/PoupeMais-logo.png" alt="Logo PoupeMais">
+        <h2>PoupeMais</h2>
+
+        <p>PoupeMais é a solução prática para quem quer economizar sem perder o controle. Com planos automáticos, metas
+            personalizadas e acompanhamento simples, você constrói sua poupança aos poucos, sem estresse. Ideal para
+            iniciantes e quem busca disciplina financeira.</p>
+
+        <span>PoupeMais | PoupeMais</span>
+    </div>
+
+    <main>
+        <div class="sair">
+            <a href="/login">
+                <img src="img/sair.png" alt="Sair">
+            </a>
+        </div>
+
+        <h1>Definir Nova Senha</h1>
+        <hr>
+
+        <form id="novaSenhaForm" class="form">
+            <p style="color: #444; margin-bottom: 25px;">Digite e confirme sua nova senha para finalizar a redefinição.</p>
+            <div class="holders">
+                <label for="nova-senha">Nova Senha:</label>
+                <input type="password" id="nova-senha" placeholder="Digite sua nova senha" required>
+                
+                <label for="confirma-senha">Confirme a Nova Senha:</label>
+                <input type="password" id="confirma-senha" placeholder="Repita a senha" required>
+            </div>
+
+            <div class="alterar">
+                <button class="btn-alterar" id="btn-finalizar"><a>DEFINIR SENHA</a></button>
+            </div>
+        </form>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+</body>
+<script src="js/alterarSenha2.js"></script>
+
+</html>

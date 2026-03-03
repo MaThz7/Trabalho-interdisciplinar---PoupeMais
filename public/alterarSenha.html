@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoupeMais - Redefinir Senha</title>
+    <link rel="stylesheet" href="css/alterarSenha.css">
+    <link rel="shortcut icon" href="img/Porquinho_PM.png" type="image/x-icon">
+</head>
+
+<body>
+    <div class="left">
+        <h1>Bem Vindo</h1>
+
+        <img src="img/PoupeMais-logo.png" alt="Logo PoupeMais">
+        <h2>PoupeMais</h2>
+
+        <p>PoupeMais é a solução prática para quem quer economizar sem perder o controle. Com planos automáticos, metas
+            personalizadas e acompanhamento simples, você constrói sua poupança aos poucos, sem estresse. Ideal para
+            iniciantes e quem busca disciplina financeira.</p>
+
+        <span>PoupeMais | PoupeMais</span>
+    </div>
+
+    <main>
+        <div class="sair">
+            <a href="/login">
+                <img src="img/sair.png" alt="Sair">
+            </a>
+        </div>
+
+        <h1>Redefinir Senha</h1>
+        <hr>
+
+        <form id="redefinirForm" class="form">
+            <p style="color: #444; margin-bottom: 25px;">Informe seu e-mail de cadastro. Enviaremos um link para redefinição.</p>
+            <div class="holders">
+                <label for="email-redefinir">E-mail:</label>
+                <input type="email" id="email-redefinir" placeholder="Insira seu e-mail" required>
+            </div>
+
+            <div class="alterar">
+                <button class="btn-alterar" id="btn-solicitar"><a>ENVIAR LINK</a></button>
+            </div>
+        </form>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+</body>
+<script src="js/alterarSenha.js"></script>
+
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoupeMais - Simulação</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/simulacao.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/modoNoturno.css">
+    <link rel="shortcut icon" href="img/Porquinho_PM.png" type="image/x-icon">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid header-noturno">
+                <a class="navbar-brand" href="home"><img src="img/PoupeMais-logo.png" alt="Logo PoupeMais"
+                        id="logo"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="home"><b>Home</b></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="simulacao"><b>Simular</b></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="graficos"><b>Gráficos</b></a>
+                        </li>
+                    </ul>
+                    <h4 class="h4-saldo"><b>Saldo:</b><span id="saldo">0,00</span>
+                        <i class="bi bi-eye-slash" id="icone-olho"></i>
+                    </h4>
+                    <a href="perfil">
+                        <img src="img/inc-user.png" alt="" id="inc-user">
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <h1><b id="nova-simulacao">SIMULAÇÃO FINANCEIRA</b></h1>
+    <h3>Planeje seus gastos e descubra como alcançar seus objetivos.</h3>
+
+    <div class="container-fluid">
+        <div class="parametros">
+            <h3 class="sub-titulos">PARÂMETROS DA SIMULAÇÃO</h3>
+            <div class="linha">
+                <div>
+                    <label>Nome da simulação <span id="obrigatorio">*</span></label>
+                    <input type="text" placeholder="Ex: Economizar para a viagem" class="input-estilo"
+                        id="nomeSimulacao">
+                </div>
+                <div id="saldon">
+                    <label>Saldo inicial <span id="obrigatorio">*</span></label>
+                    <input type="number" placeholder="R$" class="input-estilo-money" id="saldoInicial">
+                </div>
+            </div>
+
+            <div class="linha">
+                <div>
+                    <label>Período da simulação (meses) <span id="obrigatorio">*</span></label>
+                    <input type="number" placeholder="Meses" class="input-estilo-money" id="periodoSimulacao">
+                </div>
+                <div id="porcentagem">
+                    <label>Porcentagem da simulação <span id="obrigatorio">*</span></label>
+                    <input type="number" placeholder="%" class="input-estilo-money" id="porcentagemSimulacao">
+                </div>
+
+            </div>
+
+            <div class="linha">
+                <div id="campoAporte" style="display:none;">
+                    <label>Aporte Mensal: <span id="obrigatorio">*</span></label>
+                    <input type="number" id="aporte" class="input-estilo-money" placeholder="Ex: 100">
+                </div>
+
+                <div id="campoMeta" style="display:none;">
+                    <label>Meta desejada: <span id="obrigatorio">*</span></label>
+                    <input type="number" id="meta" class="input-estilo-money" placeholder="Ex: 10000">
+                </div>
+            </div>
+
+            <div>
+                <label id="tipo">Tipo da simulação <span id="obrigatorio">*</span></label>
+                <div class="check">
+                    <div>
+                        <input type="radio" name="simulacaoTipo" value="1" checked>
+                        <label>Juros Compostos</label>
+                    </div>
+                    <div>
+                        <input type="radio" name="simulacaoTipo" value="2">
+                        <label>Juros Compostos + Aportes</label>
+                    </div>
+                    <div>
+                        <input type="radio" name="simulacaoTipo" value="3">
+                        <label>Cálculo de Meta</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="botao-simulacao">Criar simulação</button>
+        </div>
+    </div>
+
+    <!-- RESULTADO DA SIMULAÇÃO -->
+    <div class="container-fluid">
+        <div id="resultado">
+            <h3 class="sub-titulos">RESULTADO DA SIMULAÇÃO</h3>
+            <div class="conteudo-resultado">
+                <div class="dados-simulacao">
+                    <h5 id="resMensagem">AQUI APARECERÁ O RESULTADO DA SIMULAÇÃO</h5>
+                    <h5><span id="nomeSimul"></span></h5>
+                    <h2>R$ <span id="resValor">0,00</span></h2>
+                    <h5>Saldo Final: <span id="resTotal">0,00</span></h5>
+                </div>
+                <div class="grafico-simulacao">
+                    <canvas id="grafico-linha1"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPARATIVO VISUAL -->
+    <div class="comparativos-wrapper">
+        <div id="comparativo">
+            <h3 class="sub-titulos">COMPARATIVO VISUAL</h3>
+            <div class="linha-graficos">
+                <div class="grafico-pizza">
+                    <canvas id="grafico2"></canvas>
+                    <h5>Com Simulação</h5>
+                </div>
+            </div>
+            <div class="centro-h5">
+                <h5><span class="valor" id="valorTotal">+0,00</span></h5>
+            </div>
+        </div>
+
+        <!-- HISTÓRICO DE SIMULAÇÕES -->
+        <div id="historico">
+            <h3 class="sub-titulos">HISTÓRICO DE SIMULAÇÕES</h3>
+            <div class="div-com-scroll" id="historicoSimulacao"></div>
+            <hr id="hr-historico">
+            <a href="#nova-simulacao" id="botao-n-simulacao">
+                <button type="submit" id="botao-nova-simulacao">Nova simulação</button>
+            </a>
+        </div>
+    </div>
+    <hr>
+
+    <footer class="conteudo-final">
+        <div id="footer_content">
+            <div id="footer_contacts">
+                <img src="img/PoupeMais-logo.png" alt="logo">
+            </div>
+            <ul class="footer-list">
+                <li>
+                    <h3 style="color: white;">Menu</h3>
+                </li>
+                <li><a href="home" class="footer-link">Início</a></li>
+                <li><a href="simulacao" class="footer-link">Simulações</a></li>
+                <li><a href="graficos" class="footer-link">Gráficos</a></li>
+            </ul>
+            <ul class="footer-list">
+                <li>
+                    <h3 style="color: white;">Gráficos</h3>
+                </li>
+                <li><a href="graficos" class="footer-link">Evolução financeira</a></li>
+                <li><a href="graficos" class="footer-link">Histórico de período</a></li>
+                <li><a href="graficos" class="footer-link">Resumo total</a></li>
+            </ul>
+            <div id="footer_subscribe">
+                <h3 style="color: white;">Fale conosco</h3>
+                <p><strong>E-mail:</strong> poupemais@poupemais.com.br</p>
+            </div>
+        </div>
+        <div id="footer_copyright">&#169; PoupeMais | Todos os direitos reservados.</div>
+    </footer>
+
+    <script src="js/simulacao.js"></script>
+    <script src="js/home.js" type="module"></script>
+    <script src="js/modoNoturno.js"></script>
+        </footer>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+</body>
+
+</html>
